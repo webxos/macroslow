@@ -1,0 +1,44 @@
+# Dockerfile.pqc — Multi-stage build for Macroslow + liboqs PQC
+# Usage: docker build -f postquantum/Dockerfile.pqc -t macroslow-pqc .
+
+FROM python:3.11-slim AS builder
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential cmake git ninja-build libssl-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Build liboqs from source with NIST algorithms enabled
+WORKDIR /tmp
+RUN git clone --depth 1 --branch 0.12.0 https://github.com/open-quantum-safe/liboqs.git \
+    && cmake -S liboqs -B liboqs/build \
+         -DBUILD_SHARED_LIBS=ON \
+         -DOQS_USE_OPENSSL=ON \
+         -DOQS_ENABLE_KEM_ML_KEM=ON \
+         -DOQS_ENABLE_SIG_ML_DSA=ON \
+         -DOQS_ENABLE_SIG_SLH_DSA=ON \
+         -DCMAKE_INSTALL_PREFIX=/usr/local \
+    && cmake --build liboqs/build --parallel $(nproc) \
+    && cmake --install liboqs/build \
+    && ldconfig
+
+# Python bindings + app deps
+WORKDIR /app
+COPY postquantum/requirements-pqc.txt .
+RUN pip install --no-cache-dir -r requirements-pqc.txt
+
+# Runtime stage
+FROM python:3.11-slim
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libssl3 \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY --from=builder /usr/local /usr/local
+COPY --from=builder /usr/local/lib/python3.11/site-packages /usr/local/lib/python3.11/site-packages
+RUN ldconfig
+
+WORKDIR /app
+COPY . .
+
+# Default command can be overridden
+CMD ["python", "-c", "import oqs; print('liboqs-python ready:', oqs.get_enabled_kem_mechanisms()[:3])"]

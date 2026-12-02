@@ -1,0 +1,21 @@
+# MACROSLOW-PQC dependencies
+# Install: pip install -r postquantum/requirements-pqc.txt
+
+# Open Quantum Safe Python bindings (preferred for full NIST suite)
+liboqs-python>=0.10.0
+# Alternative package name on some indexes:
+# oqs>=0.10.0
+
+# Classical + modern crypto (native ML-KEM/ML-DSA available in recent releases)
+cryptography>=43.0.0
+
+# Quantum entropy / simulation
+qiskit>=1.2.0
+qiskit-aer>=0.14.0
+
+# Existing Macroslow stack (keep versions compatible)
+torch>=2.4.0
+sqlalchemy>=2.0.0
+
+# Optional but recommended for hybrid TLS / production
+# openssl provider support is via system OpenSSL 3.5+ or oqs-provider
