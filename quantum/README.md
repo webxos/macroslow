@@ -25,22 +25,6 @@ The MAML concept, `.maml.md` format, and extended features (e.g., Quantum Contex
 - **Git**: For cloning the repo
 - **Docker**: For local development
 
-### Installation
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/webxos/webxos-vial-mcp.git
-   cd webxos-vial-mcp
-   ```
-2. Set up environment variables:
-   ```bash
-   cp .env.example .env
-   # Edit .env with your credentials
-   ```
-3. Build and run with Docker Compose:
-   ```bash
-   docker-compose up -d
-   ```
-
 ### Quick Start
 Create your first `.maml.md` file:
 ```markdown
