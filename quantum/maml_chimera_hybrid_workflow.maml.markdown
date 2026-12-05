@@ -157,29 +157,7 @@ spec: "[YOUR_SPEC_PATH]"  # e.g., /maml/hybrid_spec.ml
 - **Spec Path**: Point to your OCaml verification spec (e.g., `/maml/hybrid_spec.ml`).
 
 ---
-
-## Running the Workflow
-1. **Start CHIMERA Gateway**:
-   ```bash
-   docker run --gpus all -p 8000:8000 chimera-2048:latest
-   ```
-2. **Submit MAML File**:
-   ```bash
-   curl -X POST -H "Content-Type: text/markdown" --data-binary @maml/chimera_hybrid_workflow.maml.md [YOUR_SERVER_ENDPOINT]/execute
-   ```
-
+```
 ---
-
-## Upgrading to CHIMERA 2048
-- **Scale Encryption**: Switch to `AES-2048` and enable CUDA in `/chimera/chimera_hybrid_core.js`.
-- **Quadra-Segment Regeneration**: Add segment-based recovery logic in the Python block.
-- **MongoDB RAG**: Enhance MongoDB queries with RAG for context-aware retrieval.
-
----
-
-## Resources
-- [MAML Language Guide](https://github.com/webxos/maml-language-guide)
-- [Project Dunes Repository](https://github.com/webxos/project-dunes)
-- [CHIMERA 2048 Docs](https://github.com/webxos/chimera-2048)
 
 **© 2025 Webxos. All Rights Reserved.**
