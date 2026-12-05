@@ -96,27 +96,4 @@ See `/maml/chimera_hybrid_workflow.maml.md` for a hybrid TensorFlow-Next.js work
 
 ---
 
-## Running Workflows
-1. **Start CHIMERA Gateway**:
-   ```bash
-   docker run --gpus all -p 8000:8000 chimera-2048:latest
-   ```
-2. **Submit MAML File**:
-   ```bash
-   curl -X POST -H "Content-Type: text/markdown" --data-binary @maml/chimera_hybrid_workflow.maml.md [YOUR_SERVER_ENDPOINT]/execute
-   ```
-
----
-
-## Upgrading to CHIMERA 2048
-- **Scale Encryption**: Use AES-2048 with CUDA in `/chimera/chimera_hybrid_core.js`.
-- **Enhance RAG**: Optimize MongoDB queries with DSPy.
-- **Jupyter Control**: Use `/notebooks/chimera_control.ipynb` for orchestration.
-
----
-
-## Resources
-- [Project Dunes Repository](https://github.com/webxos/project-dunes)
-- [CHIMERA 2048 Docs](https://github.com/webxos/chimera-2048)
-
 **© 2025 Webxos. All Rights Reserved.**
