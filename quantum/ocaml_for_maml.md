@@ -1,6 +1,3 @@
-
-***
-
 # **MAML & OCaml: A Research Guide to Seamless Multi-Augmented Machine Language**
 
 **Publishing Entity:** Webxos Advanced Development Group & Project Dunes Initiative
