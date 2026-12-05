@@ -9,6 +9,7 @@
 ---
 
 ## Purpose
+
 This template guides developers in integrating their custom SDK with the **MAML-Lite** protocol to enhance their Model Context Protocol (MCP) implementation. It provides a minimal `.maml.md` file structure and instructions for connecting to an MCP server, enabling seamless data processing and AI workflows. This template is designed for ease of use with classical hardware and requires no quantum dependencies.
 
 ---
@@ -104,10 +105,5 @@ To add advanced features (e.g., quantum RAG, OCaml verification):
 - Connect to quantum-enabled MCP servers for hybrid workflows.
 
 ---
-
-## Resources
-- [MAML Language Guide](https://github.com/webxos/maml-language-guide)
-- [Project Dunes Repository](https://github.com/webxos/project-dunes)
-- [MCP Documentation](https://modelcontextprotocol.io)
 
 **© 2025 Webxos. All Rights Reserved.**
