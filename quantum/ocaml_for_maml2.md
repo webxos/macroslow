@@ -1,7 +1,3 @@
-Of course. Here is a specialized guide that integrates Ortac, OCaml, and Project Dunes into the MAML ecosystem for high-assurance machine learning, presented as a formal extension to the official MAML language guide.
-
-***
-
 # **MAML Language Guide: Part 2 - High-Assurance ML with OCaml, Ortac, and Project Dunes**
 
 **For MCP Developers & Formal Methods Engineers**
