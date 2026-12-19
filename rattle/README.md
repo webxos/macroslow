@@ -17,22 +17,8 @@ Autonomous coding agents increasingly write executable payloads inside markdown-
 
 Rattle is a research preview, currently limited to **64-bit x86 Linux (without glibc)** and not yet security-audited for production. This guide treats it accordingly: as a strong correctness layer for sandboxed, x86-64-constrained workloads, not as a drop-in replacement for conventional review on arbitrary targets.
 
-### 3. What This Guide Covers (Page Map)
 
-| Page | Topic |
-|------|-------|
-| 1 | Introduction, purpose, trust model (this page) |
-| 2 | Frontmatter proof gates: `formal_verify`, `proof_engine`, `target_arch` |
-| 3 | The `maml:exec:rattle` code fence and contract syntax |
-| 4 | Writing `requires` / `ensures` clauses that AnTT can discharge |
-| 5 | The autonomous agent verification loop (extract → synthesize → seal) |
-| 6 | Cryptographic sealing: ML-DSA-87 + verified artifact in one file |
-| 7 | Harness parser design: routing blocks through the AnTT checker |
-| 8 | `SKILL.md` wrapper: teaching a local agent to auto-prove contracts |
-| 9 | Failure modes, limitations, and the x86-64 Linux constraint |
-| 10 | Conclusion and next steps |
-
-### 4. The Two-Layer Trust Model at a Glance
+### 3. The Two-Layer Trust Model at a Glance
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -61,7 +47,7 @@ Rattle is a research preview, currently limited to **64-bit x86 Linux (without g
         Single sealed, portable, verifiable artifact
 ```
 
-### 5. Prerequisites
+### 4. Prerequisites
 
 Before continuing to Page 2, confirm you have:
 
@@ -71,7 +57,7 @@ Before continuing to Page 2, confirm you have:
 - A working ML-DSA-87 signing key configured for `maml_signer.py`.
 - A local coding agent capable of reading contracts and writing Rust plus AnTT lemmas.
 
-### 6. A Note on Scope and Honesty
+### 5. A Note on Scope and Honesty
 
 This guide is an integration blueprint, not a certification. Rattle's own repository describes it as an **unmaintained research preview**; the x86-64 Linux constraint is real, and the tool has not been security-audited for production workloads. Where this guide says "verified," it means *verified by the AnTT checker under the stated contract and target architecture*—nothing more and nothing less. Pages 9 and 10 return to these boundaries explicitly.
 
